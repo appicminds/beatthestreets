@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-gray-900 antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-onest;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white font-onest rounded-full px-8 py-3 hover:bg-primary-dark transition-colors duration-200 inline-flex items-center gap-2;
+  }
+
+  .btn-outline {
+    @apply border border-primary text-primary font-onest rounded-full px-8 py-3 hover:bg-primary hover:text-white transition-colors duration-200 inline-flex items-center gap-2;
+  }
+
+  .btn-yellow {
+    @apply bg-yellow-400 text-gray-900 font-onest font-semibold rounded-full px-8 py-3 hover:bg-yellow-500 transition-colors duration-200 inline-flex items-center gap-2;
+  }
+
+  .section-title {
+    @apply font-onest text-3xl font-bold text-gray-900;
+  }
+
+  .section-title-figma {
+    @apply font-serif text-3xl md:text-4xl lg:text-[42px] font-normal italic text-gray-900 capitalize tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-gray-600 text-base mt-3 leading-relaxed;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm overflow-hidden;
+  }
+
+  .nav-link {
+    @apply font-onest text-[#010200] text-base tracking-tight hover:text-primary transition-colors duration-150 whitespace-nowrap;
+  }
+
+  /** Figma TopMenu (node 20:385) — full-height nav strips */
+  .nav-pill {
+    @apply inline-flex items-center justify-center h-full min-h-[100px] px-[18px] py-[14px] bg-[rgba(255,255,255,0.12)] text-[#010200] font-onest text-base font-normal tracking-[-0.02em] whitespace-nowrap transition-colors hover:bg-[rgba(0,0,0,0.04)];
+  }
+
+  .nav-pill-programs {
+    @apply pl-[18px] pr-3 gap-1.5;
+  }
+
+  .nav-pill-asymmetric {
+    @apply pl-[18px] pr-3;
+  }
+}
