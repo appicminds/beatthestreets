@@ -1,0 +1,3487 @@
+name: Endpoints
+description: ''
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/register
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'The name of the user. Must not be greater than 255 characters.'
+        required: true
+        example: 'John Doe'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'The email of the user. Must be a valid email address. Must not be greater than 255 characters.'
+        required: true
+        example: john.doe@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'The password for the user. Must be at least 8 characters.'
+        required: true
+        example: password123
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: 'John Doe'
+      email: john.doe@example.com
+      password: password123
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/login
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        custom: []
+        name: email
+        description: "The user's email address. Must be a valid email address."
+        required: true
+        example: user@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: "The user's password."
+        required: true
+        example: password
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      email: user@example.com
+      password: password
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/auth/google/redirect
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"OK","data":{"redirect_url":"https:\/\/accounts.google.com\/o\/oauth2\/auth?redirect_uri=http%3A%2F%2Flocalhost%2Fauth%2Fgoogle%2Fcallback&scope=openid+profile+email&response_type=code"},"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"0e53f210-bb07-4adc-a268-558e5232c5fe"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 0e53f210-bb07-4adc-a268-558e5232c5fe
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/auth/google/callback
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 500
+        content: '{"status":false,"message":"Client error: `POST https:\/\/www.googleapis.com\/oauth2\/v4\/token` resulted in a `400 Bad Request` response:\n{\n  \"error\": \"invalid_request\",\n  \"error_description\": \"Missing required parameter: code\"\n}\n","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"dae236e5-647b-45b5-8fe2-e7b907516b56"},"errors":null,"error_code":"SERVER_ERROR"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: dae236e5-647b-45b5-8fe2-e7b907516b56
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/forgot-password
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        custom: []
+        name: email
+        description: 'The registered email address. Must be a valid email address. The <code>email</code> of an existing record in the users table.'
+        required: true
+        example: user@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      email: user@example.com
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/reset-password
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        custom: []
+        name: email
+        description: 'The registered email address. Must be a valid email address. The <code>email</code> of an existing record in the users table.'
+        required: true
+        example: user@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      token:
+        custom: []
+        name: token
+        description: 'The password reset token received via email.'
+        required: true
+        example: abc123token
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'The new password (min 8 chars). Must be at least 8 characters.'
+        required: true
+        example: newpassword
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      email: user@example.com
+      token: abc123token
+      password: newpassword
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/verify-email
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        custom: []
+        name: email
+        description: 'The registered email address. Must be a valid email address. The <code>email</code> of an existing record in the users table.'
+        required: true
+        example: user@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      verification_code:
+        custom: []
+        name: verification_code
+        description: 'The 6-digit verification code sent to your email. Must be 6 digits.'
+        required: true
+        example: '123456'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      email: user@example.com
+      verification_code: '123456'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/resend-verification
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        custom: []
+        name: email
+        description: 'The registered email address to resend the verification code to. Must be a valid email address. The <code>email</code> of an existing record in the users table.'
+        required: true
+        example: user@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      email: user@example.com
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/auth/me
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"37a95eeb-e404-4a6d-aae1-90d683aef703"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 37a95eeb-e404-4a6d-aae1-90d683aef703
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/logout
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/assessments
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/assessments ? public'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"OK","data":[{"id":1,"name":"Learning Style Assessment","slug":"learning-style","type":"learning_style","description":"Discover whether you learn best through visual, auditory, reading\/writing, or hands-on methods.","cover_image":null,"icon":null,"total_slides":20,"estimated_minutes":5,"is_quick_mode":true,"shuffle_slides":false,"show_progress_bar":true,"allow_back_navigation":true,"is_active":true},{"id":2,"name":"Career Personality Assessment","slug":"career-personality","type":"career_personality","description":"Discover your Holland RIASEC career personality type and unlock matching career paths.","cover_image":null,"icon":null,"total_slides":21,"estimated_minutes":6,"is_quick_mode":true,"shuffle_slides":false,"show_progress_bar":true,"allow_back_navigation":true,"is_active":true},{"id":3,"name":"Big Five Personality Assessment","slug":"big-five","type":"big_five","description":"Measure your personality across the five core dimensions: Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism.","cover_image":null,"icon":null,"total_slides":20,"estimated_minutes":7,"is_quick_mode":true,"shuffle_slides":false,"show_progress_bar":true,"allow_back_navigation":true,"is_active":true},{"id":4,"name":"Health & Wellness Assessment","slug":"health-wellness","type":"custom","description":"Evaluate your overall wellbeing across physical activity, nutrition, mental health, sleep, and social wellness.","cover_image":null,"icon":null,"total_slides":20,"estimated_minutes":6,"is_quick_mode":true,"shuffle_slides":false,"show_progress_bar":true,"allow_back_navigation":true,"is_active":true}],"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"c4fb5619-ccfa-411e-8a49-2d7a2557b933"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: c4fb5619-ccfa-411e-8a49-2d7a2557b933
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/assessments/attempts/{publicId}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/assessments/attempts/{publicId} ? auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      publicId:
+        custom: []
+        name: publicId
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      publicId: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"a50ccd9a-42df-4c5d-8005-08476c1e30f7"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: a50ccd9a-42df-4c5d-8005-08476c1e30f7
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/assessments/attempts/{publicId}/result'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/assessments/attempts/{publicId}/result ? auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      publicId:
+        custom: []
+        name: publicId
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      publicId: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"2e67449a-0dd9-4836-8b5c-eaf9be69d884"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 2e67449a-0dd9-4836-8b5c-eaf9be69d884
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/assessments/attempts/{publicId}/progress'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/assessments/attempts/{publicId}/progress ? auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      publicId:
+        custom: []
+        name: publicId
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      publicId: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"0e437663-4781-4ede-b98b-f2ff34de8abd"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 0e437663-4781-4ede-b98b-f2ff34de8abd
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/assessments/attempts/{publicId}/pdf'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/assessments/attempts/{publicId}/pdf ? auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      publicId:
+        custom: []
+        name: publicId
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      publicId: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"3b34fcf6-6129-4e97-b169-240ba65ecc76"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 3b34fcf6-6129-4e97-b169-240ba65ecc76
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/assessments/{slug}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/assessments/{slug} ? auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      slug:
+        custom: []
+        name: slug
+        description: 'The slug of the assessment.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      slug: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"ca1509cf-f791-4257-bc7d-d5edd0bfcccb"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: ca1509cf-f791-4257-bc7d-d5edd0bfcccb
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/assessments/{slug}/slides'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/assessments/{slug}/slides ? auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      slug:
+        custom: []
+        name: slug
+        description: 'The slug of the assessment.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      slug: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"df7c4b94-f3c0-48a9-8474-3fa73c8db18d"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: df7c4b94-f3c0-48a9-8474-3fa73c8db18d
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/assessments/{slug}/start'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'POST /api/v1/assessments/{slug}/start ? auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      slug:
+        custom: []
+        name: slug
+        description: 'The slug of the assessment.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      slug: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      device:
+        custom: []
+        name: device
+        description: 'Must not be greater than 100 characters.'
+        required: false
+        example: b
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      device: b
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/assessments/{slug}/respond'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'POST /api/v1/assessments/{slug}/respond ? auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      slug:
+        custom: []
+        name: slug
+        description: 'The slug of the assessment.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      slug: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      attempt_id:
+        custom: []
+        name: attempt_id
+        description: 'Must be a valid UUID.'
+        required: true
+        example: 6ff8f7f6-1eb3-3525-be4a-3932c805afed
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      slide_id:
+        custom: []
+        name: slide_id
+        description: 'The <code>id</code> of an existing record in the assessment_slides table.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      answer_value:
+        custom: []
+        name: answer_value
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      option_id:
+        custom: []
+        name: option_id
+        description: 'The <code>id</code> of an existing record in the assessment_slide_options table.'
+        required: false
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      reaction_time_ms:
+        custom: []
+        name: reaction_time_ms
+        description: 'Must be at least 0.'
+        required: false
+        example: 39
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      slide_order_position:
+        custom: []
+        name: slide_order_position
+        description: 'Must be at least 0.'
+        required: false
+        example: 84
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      attempt_id: 6ff8f7f6-1eb3-3525-be4a-3932c805afed
+      slide_id: 16
+      answer_value: architecto
+      option_id: 16
+      reaction_time_ms: 39
+      slide_order_position: 84
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/assessments/{slug}/complete'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'POST /api/v1/assessments/{slug}/complete ? auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      slug:
+        custom: []
+        name: slug
+        description: 'The slug of the assessment.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      slug: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/results/learning-style
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/results/learning-style ? auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"41aa4cd3-e97a-4ead-aa43-ac38909fdfb5"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 41aa4cd3-e97a-4ead-aa43-ac38909fdfb5
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/results/career
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/results/career ? auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"ae954bd0-337b-44e0-8ec5-7b6cbbabc73e"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: ae954bd0-337b-44e0-8ec5-7b6cbbabc73e
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/results/big-five
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/results/big-five ? auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"fe5cefaf-a691-4ff3-9464-29fa6f1aa12e"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: fe5cefaf-a691-4ff3-9464-29fa6f1aa12e
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/results/share/{shareToken}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/results/share/{shareToken} ? public'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      shareToken:
+        custom: []
+        name: shareToken
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      shareToken: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 404
+        content: '{"status":false,"message":"Endpoint not found","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"9b78b5f3-7d9e-41a2-9364-5072e23b8b01"},"errors":null,"error_code":"ROUTE_NOT_FOUND"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 9b78b5f3-7d9e-41a2-9364-5072e23b8b01
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/careers
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/careers — public'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"Careers fetched","data":[{"id":1,"name":"Software Developer","slug":"software-developer","description":"Design, build, and maintain software applications and systems.","image":null,"education_level":"bachelor","onet_code":"15-1252.00"},{"id":2,"name":"Graphic Designer","slug":"graphic-designer","description":"Create visual concepts to communicate ideas and messages through art and design.","image":null,"education_level":"bachelor","onet_code":"27-1024.00"},{"id":3,"name":"Registered Nurse","slug":"registered-nurse","description":"Provide and coordinate patient care and educate patients about health conditions.","image":null,"education_level":"associate","onet_code":"29-1141.00"},{"id":4,"name":"Construction Manager","slug":"construction-manager","description":"Plan, coordinate, budget, and supervise construction projects.","image":null,"education_level":"bachelor","onet_code":"11-9021.00"},{"id":5,"name":"Marketing Manager","slug":"marketing-manager","description":"Plan and oversee marketing programs, campaigns, and initiatives.","image":null,"education_level":"bachelor","onet_code":"11-2021.00"},{"id":6,"name":"Social Worker","slug":"social-worker","description":"Help individuals and families cope with challenges and connect them to resources.","image":null,"education_level":"bachelor","onet_code":"21-1021.00"},{"id":7,"name":"Electrician","slug":"electrician","description":"Install, maintain, and repair electrical systems and equipment.","image":null,"education_level":"vocational","onet_code":"47-2111.00"},{"id":8,"name":"High School Teacher","slug":"high-school-teacher","description":"Educate students in specific subject areas in secondary education.","image":null,"education_level":"bachelor","onet_code":"25-2031.00"},{"id":9,"name":"Financial Analyst","slug":"financial-analyst","description":"Guide businesses and individuals in making investment decisions.","image":null,"education_level":"bachelor","onet_code":"13-2051.00"},{"id":10,"name":"Culinary Chef","slug":"culinary-chef","description":"Plan menus, prepare food, and lead kitchen operations.","image":null,"education_level":"certificate","onet_code":"35-1011.00"},{"id":11,"name":"Physical Therapist","slug":"physical-therapist","description":"Help patients recover from injuries and improve movement and manage pain.","image":null,"education_level":"doctorate","onet_code":"29-1123.00"},{"id":12,"name":"Environmental Scientist","slug":"environmental-scientist","description":"Conduct research and advise on policies to protect the environment.","image":null,"education_level":"bachelor","onet_code":"19-2041.00"},{"id":13,"name":"Police Officer","slug":"police-officer","description":"Protect citizens, enforce laws, and maintain public order.","image":null,"education_level":"high_school","onet_code":"33-3051.00"},{"id":14,"name":"UX Designer","slug":"ux-designer","description":"Research user needs and design intuitive, accessible digital products.","image":null,"education_level":"bachelor","onet_code":"27-1021.00"},{"id":15,"name":"Accountant","slug":"accountant","description":"Prepare and examine financial records and ensure accuracy and compliance.","image":null,"education_level":"bachelor","onet_code":"13-2011.00"}],"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"a301da20-229e-4759-9b77-7a74705b906a"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: a301da20-229e-4759-9b77-7a74705b906a
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/careers/matches
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/careers/matches — auth'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"35f2beee-bbcb-4276-8424-2a00141f1d61"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 35f2beee-bbcb-4276-8424-2a00141f1d61
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/careers/{slug}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/careers/{slug} — public'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      slug:
+        custom: []
+        name: slug
+        description: 'The slug of the career.'
+        required: true
+        example: software-developer
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      slug: software-developer
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"OK","data":{"id":1,"name":"Software Developer","slug":"software-developer","description":"Design, build, and maintain software applications and systems.","image":null,"education_level":"bachelor","onet_code":"15-1252.00"},"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"b07df5f1-5e7b-40b9-9d39-7933d46f043f"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: b07df5f1-5e7b-40b9-9d39-7933d46f043f
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/jobs
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"Jobs fetched","data":[{"id":10,"title":"test joba","slug":"test-joba-1777700288","description":"<p>aaaaaaaaaaaa<\/p><p>bbbbbbbbbbb<\/p><p>cccccccccc<\/p>","cover_image":null,"location":"wfh","type":"full-time","is_paid":true,"is_active":true,"google_form_url":null,"is_applied":null,"department":"Engineering","applications_count":0,"created_at":"2026-05-02T05:38:08.000000Z","updated_at":"2026-05-02T05:38:08.000000Z"},{"id":1,"title":"Full Stack Developer","slug":"full-stack-developer","description":"Build and maintain web applications for the BeatStreet platform..","cover_image":null,"location":"Lagos, Nigeria","type":"full-time","is_paid":true,"is_active":true,"google_form_url":null,"is_applied":null,"department":"Engineering","applications_count":3,"created_at":"2026-05-02T04:56:16.000000Z","updated_at":"2026-05-02T05:23:55.000000Z"},{"id":2,"title":"Mobile Developer Intern","slug":"mobile-developer-intern","description":"Support the development of our iOS and Android applications.","cover_image":null,"location":"Remote","type":"internship","is_paid":false,"is_active":true,"google_form_url":null,"is_applied":null,"department":"Engineering","applications_count":3,"created_at":"2026-05-02T04:56:16.000000Z","updated_at":"2026-05-02T04:56:16.000000Z"},{"id":3,"title":"DevOps Engineer (Contract)","slug":"devops-engineer-contract","description":"Manage CI\/CD pipelines, infrastructure, and deployment automation.","cover_image":null,"location":"Lagos, Nigeria","type":"contract","is_paid":true,"is_active":true,"google_form_url":null,"is_applied":null,"department":"Engineering","applications_count":3,"created_at":"2026-05-02T04:56:16.000000Z","updated_at":"2026-05-02T04:56:16.000000Z"},{"id":4,"title":"Content Marketing Manager","slug":"content-marketing-manager","description":"Drive content strategy, social media presence, and brand voice.","cover_image":null,"location":"Lagos, Nigeria","type":"full-time","is_paid":true,"is_active":true,"google_form_url":null,"is_applied":null,"department":"Marketing","applications_count":3,"created_at":"2026-05-02T04:56:16.000000Z","updated_at":"2026-05-02T04:56:16.000000Z"},{"id":5,"title":"Graphic Design Intern","slug":"graphic-design-intern","description":"Create engaging visual content for digital and print campaigns.","cover_image":null,"location":"Remote","type":"internship","is_paid":false,"is_active":true,"google_form_url":null,"is_applied":null,"department":"Marketing","applications_count":3,"created_at":"2026-05-02T04:56:16.000000Z","updated_at":"2026-05-02T04:56:16.000000Z"},{"id":6,"title":"Community Engagement Coordinator","slug":"community-engagement-coordinator","description":"Build relationships with youth communities and partner organizations.","cover_image":null,"location":"Lagos, Nigeria","type":"part-time","is_paid":true,"is_active":true,"google_form_url":null,"is_applied":null,"department":"Marketing","applications_count":3,"created_at":"2026-05-02T04:56:16.000000Z","updated_at":"2026-05-02T04:56:16.000000Z"},{"id":7,"title":"Program Facilitator \u2013 Music","slug":"program-facilitator-music","description":"Lead weekly music sessions and mentor young participants.","cover_image":null,"location":"Lagos, Nigeria","type":"part-time","is_paid":true,"is_active":true,"google_form_url":null,"is_applied":null,"department":"Programs","applications_count":3,"created_at":"2026-05-02T04:56:16.000000Z","updated_at":"2026-05-02T04:56:16.000000Z"},{"id":8,"title":"Program Coordinator","slug":"program-coordinator","description":"Coordinate logistics, scheduling, and volunteer management across all programs.","cover_image":null,"location":"Lagos, Nigeria","type":"full-time","is_paid":true,"is_active":true,"google_form_url":null,"is_applied":null,"department":"Programs","applications_count":3,"created_at":"2026-05-02T04:56:16.000000Z","updated_at":"2026-05-02T04:56:16.000000Z"}],"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"58cdae2d-e4ca-4a06-8306-24088129bfed"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 58cdae2d-e4ca-4a06-8306-24088129bfed
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/jobs/{job_slug}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      job_slug:
+        custom: []
+        name: job_slug
+        description: 'The slug of the job.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      job_slug: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 404
+        content: '{"status":false,"message":"Endpoint not found","data":null,"metadata":{"timestamp":"2026-05-02T15:41:36+00:00","request_id":"a3813383-71b8-4d0d-88a7-89d544b576fe"},"errors":null,"error_code":"ROUTE_NOT_FOUND"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: a3813383-71b8-4d0d-88a7-89d544b576fe
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/jobs/{job_slug}/apply'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: multipart/form-data
+      Accept: application/json
+    urlParameters:
+      job_slug:
+        custom: []
+        name: job_slug
+        description: 'The slug of the job.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      job_slug: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Full name of the applicant. Must not be greater than 255 characters.'
+        required: true
+        example: 'Jane Doe'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Email address of the applicant. Must be a valid email address. Must not be greater than 255 characters.'
+        required: true
+        example: jane@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      phone:
+        custom: []
+        name: phone
+        description: 'Phone number of the applicant. Must not be greater than 50 characters.'
+        required: false
+        example: '+2348012345678'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      resume:
+        custom: []
+        name: resume
+        description: 'Resume file (PDF, DOC, or DOCX, max 2MB). Must be a file. Must not be greater than 5120 kilobytes.'
+        required: false
+        example: null
+        type: file
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      portfolio_url:
+        custom: []
+        name: portfolio_url
+        description: 'Must be a valid URL. Must not be greater than 500 characters.'
+        required: false
+        example: 'http://www.bailey.biz/quos-velit-et-fugiat-sunt-nihil-accusantium-harum.html'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      cover_letter:
+        custom: []
+        name: cover_letter
+        description: 'Optional cover letter text.'
+        required: false
+        example: 'I am excited to apply...'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      name: 'Jane Doe'
+      email: jane@example.com
+      phone: '+2348012345678'
+      portfolio_url: 'http://www.bailey.biz/quos-velit-et-fugiat-sunt-nihil-accusantium-harum.html'
+      cover_letter: 'I am excited to apply...'
+    fileParameters:
+      resume: null
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/jobs/my-applications
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 404
+        content: '{"status":false,"message":"Endpoint not found","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"35a64327-3491-4b1d-854d-616d882ea876"},"errors":null,"error_code":"ROUTE_NOT_FOUND"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 35a64327-3491-4b1d-854d-616d882ea876
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/jobs/my-applications/{id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the my application.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"3860f7db-489e-44f4-8c0f-de5d53e87284"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 3860f7db-489e-44f4-8c0f-de5d53e87284
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/programs
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"Programs fetched","data":[{"id":1,"title":"Youth Music Academy","slug":"youth-music-academy","description":"An immersive music program for young talent aged 10\u201318.","long_description":"Students explore songwriting, production, and live performance in a structured 12-week curriculum led by professional musicians.","category":"Music","cover_image":null,"video_url":null,"gallery":[],"schedule":"Saturdays 10 AM \u2013 1 PM","location":null,"duration":"12 weeks","age_min":10,"age_max":18,"is_active":true,"order":1,"created_at":"2026-05-02T04:56:15.000000Z"},{"id":2,"title":"Dance & Movement Workshop","slug":"dance-movement-workshop","description":"Contemporary and traditional dance styles for youth aged 8\u201316.","long_description":"Covering hip-hop, afrobeat, and contemporary styles, this workshop builds coordination, confidence, and creative expression.","category":"Dance","cover_image":null,"video_url":null,"gallery":[],"schedule":"Tuesdays & Thursdays 4 \u2013 6 PM","location":null,"duration":"8 weeks","age_min":8,"age_max":16,"is_active":true,"order":2,"created_at":"2026-05-02T04:56:15.000000Z"},{"id":3,"title":"Digital Arts & Media","slug":"digital-arts-media","description":"Creative tech program covering graphic design, video, and social media storytelling.","long_description":"Participants learn Adobe Creative Suite, video editing, and brand storytelling \u2014 building real portfolio pieces under industry mentorship.","category":"Technology","cover_image":null,"video_url":null,"gallery":[],"schedule":"Wednesdays 5 \u2013 7 PM","location":null,"duration":"10 weeks","age_min":14,"age_max":24,"is_active":true,"order":3,"created_at":"2026-05-02T04:56:15.000000Z"}],"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"eee0a316-dd5f-4382-b53c-1ad92a3ba50f"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: eee0a316-dd5f-4382-b53c-1ad92a3ba50f
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/programs/{slug}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      slug:
+        custom: []
+        name: slug
+        description: 'The slug of the program.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      slug: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 404
+        content: '{"status":false,"message":"Endpoint not found","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"dad7711e-067c-41b8-bb37-e4ca07aeb1be"},"errors":null,"error_code":"ROUTE_NOT_FOUND"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: dad7711e-067c-41b8-bb37-e4ca07aeb1be
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/profile
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"c41c820f-7dd0-4be1-95c1-f6ca31a3b846"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: c41c820f-7dd0-4be1-95c1-f6ca31a3b846
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: api/v1/profile
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/profile/avatar
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: multipart/form-data
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      avatar:
+        custom: []
+        name: avatar
+        description: 'Must be an image. Must not be greater than 2048 kilobytes.'
+        required: true
+        example: null
+        type: file
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters: []
+    fileParameters:
+      avatar: null
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/profile/export
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/user
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"e83312bf-e86a-4912-aefd-0b2178b7fba5"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: e83312bf-e86a-4912-aefd-0b2178b7fba5
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/notifications
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/notifications
+        Paginated, filterable list of the authenticated user's notifications.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"d9915bab-f717-45f7-9660-06b3703c0806"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: d9915bab-f717-45f7-9660-06b3703c0806
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/notifications/unread-count
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/notifications/unread-count'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"a6937182-3710-47e8-abff-21448f7324f3"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: a6937182-3710-47e8-abff-21448f7324f3
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/notifications/read-all
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'POST /api/v1/notifications/read-all'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/notifications/preferences
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/notifications/preferences'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"13f0b621-3911-4a91-98aa-e4fb0534cfec"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 13f0b621-3911-4a91-98aa-e4fb0534cfec
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: api/v1/notifications/preferences
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        PUT /api/v1/notifications/preferences
+        Body: [{ "category": "jobs", "via_mail": true, "via_database": true, "via_broadcast": false }, .
+      description: '..]'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/notifications/{id}/read'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'POST /api/v1/notifications/{id}/read'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the notification.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/notifications/{id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'DELETE /api/v1/notifications/{id}'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the notification.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/settings
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/settings'
+      description: |-
+        Returns all public settings grouped by group key.
+        Includes a top-level `config` object with the most
+        commonly needed frontend values for quick access.
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 500
+        content: '{"status":false,"message":"Server error","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"1b11c44a-02e7-4785-8065-2597eda89417"},"errors":null,"error_code":"SERVER_ERROR"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 1b11c44a-02e7-4785-8065-2597eda89417
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/addresses
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/addresses
+        Returns active addresses with hours grouped by day.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"Addresses fetched","data":[{"id":1,"name":"Main Office","street":"123 Main Street","city":"Chicago","state":"IL","zip":"60601","country":"US","phone":"+1 (555) 000-0000","email":"info@beatthestreets.org","latitude":41.8781136,"longitude":-87.6297982,"is_primary":true,"hours":{"monday":{"is_closed":false,"open_time":"09:00:00","close_time":"17:00:00"},"tuesday":{"is_closed":false,"open_time":"09:00:00","close_time":"17:00:00"},"wednesday":{"is_closed":false,"open_time":"09:00:00","close_time":"17:00:00"},"thursday":{"is_closed":false,"open_time":"09:00:00","close_time":"17:00:00"},"friday":{"is_closed":false,"open_time":"09:00:00","close_time":"16:00:00"},"saturday":{"is_closed":true,"open_time":null,"close_time":null},"sunday":{"is_closed":true,"open_time":null,"close_time":null}}}],"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"9952d272-62ab-4e8a-a132-ca00bf4881a4"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 9952d272-62ab-4e8a-a132-ca00bf4881a4
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/pages/{slug}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/pages/{slug}
+        Returns an active page with its active sections.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      slug:
+        custom: []
+        name: slug
+        description: 'The slug of the page.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      slug: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 404
+        content: '{"status":false,"message":"Page not found","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"600a9bbe-b833-45a3-a2ba-b957324182b8"},"errors":null,"error_code":"RESOURCE_NOT_FOUND"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 600a9bbe-b833-45a3-a2ba-b957324182b8
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/testimonials
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/testimonials
+        Returns active testimonials with optional ?featured=1 filter.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"Testimonials fetched","data":[{"id":1,"author":"Jordan M.","role":"Programme Graduate","company":null,"content":"Beat the Streets gave me a safe space to express myself through music. The mentors here changed my life and helped me find my voice.","rating":5,"avatar":null,"featured":true},{"id":2,"author":"Sarah T.","role":"Parent","company":null,"content":"My son struggled with confidence before joining. After six months with Beat the Streets he is a completely different kid \u2014 happier, more focused, and passionate about music.","rating":5,"avatar":null,"featured":true},{"id":3,"author":"Marcus L.","role":"Workshop Volunteer","company":null,"content":"I volunteer here every weekend because I believe in what they do. The energy in those sessions is electric. These young people are incredibly talented.","rating":5,"avatar":null,"featured":false},{"id":4,"author":"Aisha K.","role":"Community Partner","company":"Local Youth Centre","content":"Partnering with Beat the Streets has been one of the best decisions we''ve made. Their approach is professional, compassionate, and genuinely impactful.","rating":5,"avatar":null,"featured":true},{"id":5,"author":"Theo R.","role":"Student","company":null,"content":"I learned beat-making, freestyling, and how to write lyrics. Most importantly I learned discipline and how to work in a team.","rating":4,"avatar":null,"featured":false}],"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"d5210ae4-6200-44db-acb3-2108f1822ebe"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: d5210ae4-6200-44db-acb3-2108f1822ebe
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/post-categories
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/post-categories
+        Returns active, ordered post categories.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"Post categories fetched","data":[{"id":1,"name":"Youth Programs","slug":"youth-programs","description":"Stories and updates from our youth-focused music and mentorship programmes.","color":"#3b82f6","order":1,"is_active":true,"created_at":"2026-05-01T14:58:31.000000Z","updated_at":"2026-05-01T14:58:31.000000Z","posts_count":2},{"id":2,"name":"Success Stories","slug":"success-stories","description":"Inspiring journeys from community members who have transformed through Beat Street.","color":"#f59e0b","order":2,"is_active":true,"created_at":"2026-05-01T14:58:31.000000Z","updated_at":"2026-05-01T14:58:31.000000Z","posts_count":2},{"id":3,"name":"Community News","slug":"community-news","description":"Events, announcements, and news from the Beat Street community.","color":"#10b981","order":3,"is_active":true,"created_at":"2026-05-01T14:58:31.000000Z","updated_at":"2026-05-01T14:58:31.000000Z","posts_count":2},{"id":4,"name":"Free","slug":"free","description":"asss","color":"#3b82f6","order":4,"is_active":true,"created_at":"2026-05-01T15:03:43.000000Z","updated_at":"2026-05-01T15:04:05.000000Z","posts_count":0}],"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"acc614bb-e28a-4235-9091-c89217fec3ea"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: acc614bb-e28a-4235-9091-c89217fec3ea
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/posts
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/posts
+        Returns active published posts, filterable by ?category=slug, ?featured=1, ?limit=N.
+      description: 'Supports pagination via ?per_page=N and PostFilter search/sort.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"Posts fetched","data":[{"id":1,"category_id":1,"author_id":1,"title":"Summer Beat Camp 2025: Registration Now Open","slug":"summer-beat-camp-2025","excerpt":"Our flagship summer programme returns with 6 weeks of intensive music production, performance, and mentorship for young people aged 14\u201324.","body":"We''re excited to announce that registration for Summer Beat Camp 2025 is now open!\r\n\r\nRunning every weekday from 9am to 4pm throughout July and August, this intensive programme gives young people hands-on experience in beat production, songwriting, vocal performance, and music business basics.\r\n\r\n**What''s included:**\r\n- Daily studio sessions with professional producers\r\n- Weekly open-mic showcases\r\n- One-on-one mentoring sessions\r\n- Industry panel talks\r\n- A final recorded EP released on streaming platforms\r\n\r\nSpaces are limited to 20 participants per cohort to ensure personal attention. Priority is given to young people from underserved communities.\r\n\r\nApply through our programmes page before 30 June 2025.","cover_image":null,"tags":["summer","music production","youth","registration"],"is_featured":true,"is_active":true,"order":1,"published_at":"2026-04-28T14:58:00.000000Z","created_at":"2026-05-01T14:58:31.000000Z","updated_at":"2026-05-01T15:05:29.000000Z","deleted_at":null,"category":{"id":1,"name":"Youth Programs","slug":"youth-programs","color":"#3b82f6"},"author":{"id":1,"name":"Super Admin"}},{"id":2,"category_id":1,"author_id":1,"title":"Introducing Our New Songwriting Mentorship Track","slug":"songwriting-mentorship-track","excerpt":"Beat Street launches a dedicated 12-week songwriting and lyric-writing pathway, guided by award-winning songwriters.","body":"After months of development and feedback from our community, we''re proud to launch the Beat Street Songwriting Mentorship Track.\n\nThis 12-week pathway pairs each participant with an experienced songwriter for weekly one-on-one sessions, supplemented by group workshops on melody, structure, and storytelling through music.\n\nThe programme is open to all ages and experience levels \u2014 whether you''ve never written a song or you''re looking to sharpen your craft for a professional career.","cover_image":null,"tags":["songwriting","mentorship","new programme"],"is_featured":false,"is_active":true,"order":2,"published_at":"2026-04-21T14:58:31.000000Z","created_at":"2026-05-01T14:58:31.000000Z","updated_at":"2026-05-01T14:58:31.000000Z","deleted_at":null,"category":{"id":1,"name":"Youth Programs","slug":"youth-programs","color":"#3b82f6"},"author":{"id":1,"name":"Super Admin"}},{"id":3,"category_id":2,"author_id":1,"title":"From the Studio to Spotify: Jordan''s Journey","slug":"jordan-spotify-journey","excerpt":"How one 19-year-old from our youth programme went from writing his first beat at Beat Street to reaching 100k streams on Spotify.","body":"Jordan joined Beat Street at 16 with no prior music experience. Within three years, he has released two EPs, performed at local festivals, and hit 100,000 streams on Spotify.\n\n\"Beat Street gave me the tools and the belief,\" Jordan says. \"Before I joined, music felt like a dream. Now it''s my career.\"\n\nJordan credits our Saturday studio sessions and the mentorship of resident producer Marcus for setting him on his path. He now volunteers as a junior mentor himself, giving back to the next generation.","cover_image":null,"tags":["success story","music career","spotify"],"is_featured":true,"is_active":true,"order":1,"published_at":"2026-04-16T14:58:31.000000Z","created_at":"2026-05-01T14:58:31.000000Z","updated_at":"2026-05-01T14:58:31.000000Z","deleted_at":null,"category":{"id":2,"name":"Success Stories","slug":"success-stories","color":"#f59e0b"},"author":{"id":1,"name":"Super Admin"}},{"id":4,"category_id":2,"author_id":1,"title":"Aisha Wins Young Entrepreneur of the Year","slug":"aisha-young-entrepreneur","excerpt":"Former Beat Street participant Aisha wins national award after launching her music management company.","body":"We''re incredibly proud to share that Aisha, who completed our Business of Music module in 2023, has been named Young Entrepreneur of the Year at the National Youth Enterprise Awards.\n\nAisha launched her music management company at 21, representing five independent artists across the UK. She credits Beat Street''s entrepreneurship workshops for giving her the confidence and practical knowledge to take the leap.\n\n\"The Business of Music module changed how I thought about the industry,\" she told us. \"I learned that you don''t have to wait for someone to give you a chance \u2014 you can build the table yourself.\"","cover_image":null,"tags":["award","entrepreneur","music business"],"is_featured":false,"is_active":true,"order":2,"published_at":"2026-04-09T14:58:31.000000Z","created_at":"2026-05-01T14:58:31.000000Z","updated_at":"2026-05-01T14:58:31.000000Z","deleted_at":null,"category":{"id":2,"name":"Success Stories","slug":"success-stories","color":"#f59e0b"},"author":{"id":1,"name":"Super Admin"}},{"id":5,"category_id":3,"author_id":1,"title":"Beat Street Open Day \u2014 15 February 2025","slug":"open-day-february-2025","excerpt":"Come and visit our studios, meet the team, and find out how our programmes can support you or your young person.","body":"We''re throwing open our doors for a free Open Day on Saturday, 15 February 2025, from 10am to 4pm.\n\nCome and explore our recording studios, rehearsal spaces, and community rooms. Chat with our programme leaders and meet young people who have benefited from our work.\n\nActivities on the day include:\n- Live performances from current participants\n- Studio taster sessions (first-come, first-served)\n- Q&A with our founders\n- Information stalls on all current programmes\n- Free food and refreshments\n\nNo booking required \u2014 just turn up! All ages and backgrounds welcome.","cover_image":null,"tags":["open day","community","event"],"is_featured":true,"is_active":true,"order":1,"published_at":"2026-04-26T14:58:31.000000Z","created_at":"2026-05-01T14:58:31.000000Z","updated_at":"2026-05-01T14:58:31.000000Z","deleted_at":null,"category":{"id":3,"name":"Community News","slug":"community-news","color":"#10b981"},"author":{"id":1,"name":"Super Admin"}},{"id":6,"category_id":3,"author_id":1,"title":"New Partnership with City Arts Council","slug":"city-arts-council-partnership","excerpt":"Beat Street is proud to announce a three-year strategic partnership with the City Arts Council, unlocking new funding and facilities.","body":"We are delighted to announce a three-year strategic partnership with the City Arts Council that will significantly expand our capacity to serve young people in our community.\n\nThe partnership provides Beat Street with:\n- Access to the Council''s performance venues for showcases and graduations\n- Match-funding for equipment and studio upgrades\n- Joint programming on cultural events throughout the year\n- Dedicated internship and apprenticeship pathways in arts administration\n\nThis partnership represents a major milestone in our mission and reflects the growing recognition of music as a powerful vehicle for youth development.","cover_image":null,"tags":["partnership","funding","arts council"],"is_featured":false,"is_active":true,"order":2,"published_at":"2026-04-01T14:58:31.000000Z","created_at":"2026-05-01T14:58:31.000000Z","updated_at":"2026-05-01T14:58:31.000000Z","deleted_at":null,"category":{"id":3,"name":"Community News","slug":"community-news","color":"#10b981"},"author":{"id":1,"name":"Super Admin"}}],"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"4721e3ce-a1c4-41e8-b0c0-060a0f3777ac","pagination":{"current_page":1,"per_page":12,"total":6,"last_page":1,"from":1,"to":6}},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 4721e3ce-a1c4-41e8-b0c0-060a0f3777ac
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/posts/{slug}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/posts/{slug}
+        Returns a single active published post.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      slug:
+        custom: []
+        name: slug
+        description: 'The slug of the post.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      slug: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 404
+        content: '{"status":false,"message":"Post not found","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"a723b5fc-8777-48d2-ad24-8f3b58ad7318"},"errors":null,"error_code":"RESOURCE_NOT_FOUND"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: a723b5fc-8777-48d2-ad24-8f3b58ad7318
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/contact
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        POST /api/v1/contact
+        Submit a contact form.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 255 characters.'
+        required: true
+        example: b
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Must be a valid email address. Must not be greater than 255 characters.'
+        required: true
+        example: zbailey@example.net
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      subject:
+        custom: []
+        name: subject
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: i
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      message:
+        custom: []
+        name: message
+        description: 'Must be at least 10 characters. Must not be greater than 5000 characters.'
+        required: true
+        example: 'y'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: b
+      email: zbailey@example.net
+      subject: i
+      message: 'y'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/events
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/events
+        Filters: search, category_id, is_paid, location, upcoming, past, featured
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"OK","data":[{"id":1,"title":"free","slug":"free","description":"<p>hfjfjfjhfjf<\/p>","category":{"id":1,"name":"Workshop","color":"#3B82F6"},"location":null,"address":"Georg-Schumann-Strasse 150","start_date":"2026-05-02T16:00:00+00:00","end_date":"2026-05-02T18:00:00+00:00","image":"http:\/\/127.0.0.1:8000\/storage\/event-images\/HHxRgxK2i8YAb3V5nOfYfLjF7LhCDPrOaqzeq565.png","registration_type":"internal","google_form_url":null,"external_registration_url":null,"capacity":50,"registrations_count":0,"is_paid":true,"price":null,"is_featured":true,"is_cancelled":false}],"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"8e9db30c-3739-4e18-ba20-829646beedfb","pagination":{"current_page":1,"per_page":12,"total":1,"last_page":1,"from":1,"to":1}},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 8e9db30c-3739-4e18-ba20-829646beedfb
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/events/upcoming
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/events/upcoming'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"OK","data":[{"id":1,"title":"free","slug":"free","description":"<p>hfjfjfjhfjf<\/p>","category":{"id":1,"name":"Workshop","color":"#3B82F6"},"location":null,"address":"Georg-Schumann-Strasse 150","start_date":"2026-05-02T16:00:00+00:00","end_date":"2026-05-02T18:00:00+00:00","image":"http:\/\/127.0.0.1:8000\/storage\/event-images\/HHxRgxK2i8YAb3V5nOfYfLjF7LhCDPrOaqzeq565.png","registration_type":"internal","google_form_url":null,"external_registration_url":null,"capacity":50,"registrations_count":0,"is_paid":true,"price":null,"is_featured":true,"is_cancelled":false}],"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"f76ae32b-e6a2-4bfc-9b69-dd0ee2a5790c"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: f76ae32b-e6a2-4bfc-9b69-dd0ee2a5790c
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/events/impact
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/events/impact'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"OK","data":[],"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"728b2d4f-a026-49f8-bb42-1e7402ee7244"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 728b2d4f-a026-49f8-bb42-1e7402ee7244
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/events/gallery
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/events/gallery'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"OK","data":[],"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"e870f34e-864e-417c-8fb4-ac2172b41c5f"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: e870f34e-864e-417c-8fb4-ac2172b41c5f
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/events/{slug}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/events/{slug}'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      slug:
+        custom: []
+        name: slug
+        description: 'The slug of the event.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      slug: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 404
+        content: '{"status":false,"message":"Endpoint not found","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"6559c633-d2a0-4c3d-93d8-c77a3e3c67d9"},"errors":null,"error_code":"ROUTE_NOT_FOUND"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 6559c633-d2a0-4c3d-93d8-c77a3e3c67d9
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/events/{slug}/register'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'POST /api/v1/events/{slug}/register'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      slug:
+        custom: []
+        name: slug
+        description: 'The slug of the event.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      slug: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 255 characters.'
+        required: true
+        example: b
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Must be a valid email address. Must not be greater than 255 characters.'
+        required: true
+        example: zbailey@example.net
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      phone:
+        custom: []
+        name: phone
+        description: 'Must not be greater than 30 characters.'
+        required: false
+        example: i
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      name: b
+      email: zbailey@example.net
+      phone: i
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/events/my-registrations
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'GET /api/v1/events/my-registrations'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 404
+        content: '{"status":false,"message":"Endpoint not found","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"fb20d97a-271d-42e3-9759-ce47188b19fe"},"errors":null,"error_code":"ROUTE_NOT_FOUND"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: fb20d97a-271d-42e3-9759-ce47188b19fe
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/events/registrations/{registration_id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'DELETE /api/v1/events/registrations/{id}'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      registration_id:
+        custom: []
+        name: registration_id
+        description: 'The ID of the registration.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      registration_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/donations/tiers
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/donations/tiers
+        Returns active donation tiers ordered by `order`.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"status":true,"message":"Donation tiers fetched","data":[{"id":1,"amount":25,"label":"mini","description":"asdfg","order":0,"is_active":true,"frequency_supported":["one_time"]}],"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"6e6e51ec-3fc0-4844-9a76-9981d25fad70"},"errors":null}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 6e6e51ec-3fc0-4844-9a76-9981d25fad70
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/donations/webhook
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        POST /api/v1/donations/webhook
+        Stripe webhook — CSRF exempt, raw body required.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/donations/checkout
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        POST /api/v1/donations/checkout
+        Creates a Stripe Checkout session and returns the redirect URL.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      tier_id:
+        custom: []
+        name: tier_id
+        description: 'The <code>id</code> of an existing record in the donation_tiers table.'
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      amount:
+        custom: []
+        name: amount
+        description: 'Must be at least 1. Must not be greater than 100000.'
+        required: false
+        example: 1
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      frequency:
+        custom: []
+        name: frequency
+        description: ''
+        required: true
+        example: annually
+        type: string
+        enumValues:
+          - one_time
+          - monthly
+          - quarterly
+          - annually
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      donor_name:
+        custom: []
+        name: donor_name
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: 'n'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      donor_email:
+        custom: []
+        name: donor_email
+        description: 'Must be a valid email address. Must not be greater than 255 characters.'
+        required: true
+        example: ashly64@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      message:
+        custom: []
+        name: message
+        description: 'Must not be greater than 1000 characters.'
+        required: false
+        example: v
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      is_anonymous:
+        custom: []
+        name: is_anonymous
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      success_url:
+        custom: []
+        name: success_url
+        description: 'Must be a valid URL.'
+        required: true
+        example: 'http://www.dach.com/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      cancel_url:
+        custom: []
+        name: cancel_url
+        description: 'Must be a valid URL.'
+        required: true
+        example: 'http://swift.com/quidem-nostrum-qui-commodi-incidunt-iure-odit.html'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      amount: 1
+      frequency: annually
+      donor_name: 'n'
+      donor_email: ashly64@example.com
+      message: v
+      is_anonymous: false
+      success_url: 'http://www.dach.com/mollitia-modi-deserunt-aut-ab-provident-perspiciatis-quo.html'
+      cancel_url: 'http://swift.com/quidem-nostrum-qui-commodi-incidunt-iure-odit.html'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/donations/history
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/donations/history
+        Returns the authenticated user's donation history.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"status":false,"message":"Unauthenticated","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"cd074695-0dcf-415e-9007-c3746e7349bd"},"errors":null,"error_code":"UNAUTHENTICATED"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: cd074695-0dcf-415e-9007-c3746e7349bd
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      0: GET
+      2: POST
+      3: PUT
+      4: PATCH
+      5: DELETE
+      6: OPTIONS
+    uri: 'api/v1/{path}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      path:
+        custom: []
+        name: path
+        description: ''
+        required: true
+        example: '|{+-0p'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      path: '|{+-0p'
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 404
+        content: '{"status":false,"message":"Endpoint not found","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"6a6d1e02-7e7c-446c-9584-b388a57782fd"},"errors":null,"error_code":"ROUTE_NOT_FOUND"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: 6a6d1e02-7e7c-446c-9584-b388a57782fd
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/dashboard
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 404
+        content: '{"status":false,"message":"Endpoint not found","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"f1e2a78d-6bd3-46a6-a605-e05e389ada11"},"errors":null,"error_code":"ROUTE_NOT_FOUND"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: f1e2a78d-6bd3-46a6-a605-e05e389ada11
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/users
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 404
+        content: '{"status":false,"message":"Endpoint not found","data":null,"metadata":{"timestamp":"2026-05-02T15:41:37+00:00","request_id":"b5a165d9-7021-4484-aa2b-76ab7daf8bdb"},"errors":null,"error_code":"ROUTE_NOT_FOUND"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          x-request-id: b5a165d9-7021-4484-aa2b-76ab7daf8bdb
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/v1/admin/users/{user_id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update the specified resource in storage.'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      is_active:
+        custom: []
+        name: is_active
+        description: ''
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      roles:
+        custom: []
+        name: roles
+        description: 'The <code>name</code> of an existing record in the roles table.'
+        required: false
+        example: null
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      is_active: true
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
